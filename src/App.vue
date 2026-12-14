@@ -1,11 +1,14 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import DataTransfer from './components/DataTransfer.vue'
+import WorkHeatmap from './components/WorkHeatmap.vue'
+import WorkTimer from './components/WorkTimer.vue'
+import { importSessions, sessions } from './timer'
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <main>
+    <WorkTimer />
+    <WorkHeatmap :sessions="sessions" />
+    <DataTransfer :sessions="sessions" @import="importSessions" />
+  </main>
 </template>
-
-<style scoped></style>
