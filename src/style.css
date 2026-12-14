@@ -1,19 +1,25 @@
 :root {
   color-scheme: light dark;
-  --heatmap-0: #ebedf0;
-  --heatmap-1: #9be9a8;
-  --heatmap-2: #40c463;
-  --heatmap-3: #30a14e;
-  --heatmap-4: #216e39;
+  /* GitHub canvas and foreground colors, so the heatmap keeps its contrast
+     regardless of the browser's default background. */
+  --background: #ffffff;
+  --foreground: #1f2328;
+  --heatmap-0: #eff2f5;
+  --heatmap-1: #aceebb;
+  --heatmap-2: #4ac26b;
+  --heatmap-3: #2da44e;
+  --heatmap-4: #116329;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --heatmap-0: #161b22;
-    --heatmap-1: #0e4429;
-    --heatmap-2: #006d32;
-    --heatmap-3: #26a641;
-    --heatmap-4: #39d353;
+    --background: #0d1117;
+    --foreground: #f0f6fc;
+    --heatmap-0: #151b23;
+    --heatmap-1: #033a16;
+    --heatmap-2: #196c2e;
+    --heatmap-3: #2ea043;
+    --heatmap-4: #56d364;
   }
 }
 
@@ -32,7 +38,8 @@ body {
     Arial,
     sans-serif;
   line-height: 1.5;
-  color: inherit;
+  background: var(--background);
+  color: var(--foreground);
 }
 
 main {
