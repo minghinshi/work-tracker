@@ -158,6 +158,9 @@ function tooltip(cell: DayCell): string {
 }
 
 .heatmap-month {
+  /* Definite width so the label text does not widen its column; the text
+     overflows to the right instead. */
+  width: 12px;
   height: 15px;
   font-size: 10px;
   line-height: 15px;
