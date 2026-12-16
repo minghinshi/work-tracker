@@ -33,9 +33,9 @@ function startOfDay(ts: number): number {
 function levelFor(ms: number, maxMs: number): Level {
   if (ms <= 0 || maxMs <= 0) return 0
   const ratio = ms / maxMs
-  if (ratio >= 0.75) return 4
-  if (ratio >= 0.5) return 3
-  if (ratio >= 0.25) return 2
+  if (ratio > 0.75) return 4
+  if (ratio > 0.5) return 3
+  if (ratio > 0.25) return 2
   return 1
 }
 
