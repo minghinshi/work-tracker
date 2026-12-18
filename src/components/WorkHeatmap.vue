@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { formatDuration, startOfDay } from '../format'
 import type { Session } from '../types'
 
 const props = defineProps<{ sessions: Session[] }>()
@@ -22,12 +23,6 @@ interface DayCell {
 interface WeekColumn {
   monthLabel: string
   days: DayCell[]
-}
-
-function startOfDay(ts: number): number {
-  const d = new Date(ts)
-  d.setHours(0, 0, 0, 0)
-  return d.getTime()
 }
 
 function levelFor(ms: number, maxMs: number): Level {
@@ -100,15 +95,8 @@ function tooltip(cell: DayCell): string {
     day: 'numeric',
   })
   if (cell.ms === 0) return `${date} — no work`
-  let hours = Math.floor(cell.ms / 3_600_000)
-  let minutes = Math.round((cell.ms % 3_600_000) / 60_000)
-  if (minutes === 60) {
-    hours += 1
-    minutes = 0
-  }
-  const amount = hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`
   const sessions = cell.count === 1 ? '1 session' : `${cell.count} sessions`
-  return `${amount} · ${sessions} · ${date}`
+  return `${formatDuration(cell.ms)} · ${sessions} · ${date}`
 }
 </script>
 
